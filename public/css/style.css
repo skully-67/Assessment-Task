@@ -92,6 +92,7 @@ nav h1 {
 .card-name {
   color: #c8102e;
   font-weight: 700;
+  font-family: "Segoe UI";
   text-transform: capitalize;
   font-size: 1.1rem;
   margin-top: 0.5rem;

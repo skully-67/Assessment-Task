@@ -40,7 +40,6 @@ function appendData(data) {
   document.querySelector(".container").innerHTML = result;
 }
 
-
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker
@@ -49,3 +48,17 @@ if ("serviceWorker" in navigator) {
       .catch((err) => console.log("service worker not registered", err));
   });
 }
+
+// SEARCH FUNCTIONALITY
+document.getElementById("searchInput").addEventListener("input", function () {
+  let search = this.value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(function (card) {
+    let name = card.querySelector(".card-name").textContent.toLowerCase();
+    if (name.includes(search)) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+});
